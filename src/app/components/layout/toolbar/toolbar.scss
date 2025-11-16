@@ -1,0 +1,13 @@
+// :host {
+//   display: block;
+// }
+.primary-toolbar {
+  background-color: var(--mat-sys-primary) !important;
+  color: var(--mat-sys-on-primary) !important;
+}
+
+/* Si necesitas forzar altura/espaciado */
+.mat-toolbar {
+  min-height: 56px;
+  padding: 0 16px;
+}

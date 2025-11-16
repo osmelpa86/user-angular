@@ -1,0 +1,80 @@
+<div class="card">
+  <div class="card-header d-flex align-items-center gap-2">
+    <button
+      routerLink="/users"
+      type="button"
+      class="btn btn-outline-primary btn-sm rounded-5 d-flex justify-content-center align-items-center"
+      style="width: 24px; height: 24px;">
+      <i class="bi bi-arrow-return-left mt-1"></i>
+    </button>
+    <span class="fw-bold">Detalles usuario</span>
+  </div>
+
+  @if (!loading();) {
+    <div class="card-body">
+      <!-- FOTO Y NOMBRE -->
+      <div class="d-flex align-items-center gap-3 mb-4">
+        <img [src]="user()?.image" class="rounded-circle" width="80" height="80">
+        <div>
+          <h4 class="m-0">{{ user()?.firstName }} {{ user()?.lastName }}</h4>
+          <small class="text-muted">{{ user()?.role }}</small>
+        </div>
+      </div>
+
+      <hr>
+      <!-- INFO PERSONAL -->
+      <h5 class="fw-bold">Información personal</h5>
+
+      <div class="row">
+        <div class="col-md-6">
+          <p><strong>Email:</strong> {{ user()?.email }}</p>
+          <p><strong>Teléfono:</strong> {{ user()?.phone }}</p>
+          <p><strong>Edad:</strong> {{ user()?.age }}</p>
+          <p><strong>Género:</strong> {{ user()?.gender }}</p>
+        </div>
+
+        <div class="col-md-6">
+          <p><strong>Usuario:</strong> {{ user()?.username }}</p>
+          <p><strong>Fecha nacimiento:</strong> {{ user()?.birthDate }}</p>
+          <p><strong>Grupo sanguíneo:</strong> {{ user()?.bloodGroup }}</p>
+          <p><strong>Color ojos:</strong> {{ user()?.eyeColor }}</p>
+        </div>
+      </div>
+
+      <hr>
+
+      <!-- DIRECCIÓN -->
+      <h5 class="fw-bold">Dirección</h5>
+      <p><strong>Dirección:</strong> {{ user()?.address?.address }}</p>
+      <p><strong>Ciudad:</strong> {{ user()?.address?.city }}</p>
+      <p><strong>Estado:</strong> {{ user()?.address?.state }}</p>
+      <p><strong>Código postal:</strong> {{ user()?.address?.postalCode }}</p>
+      <p><strong>País:</strong> {{ user()?.address?.country }}</p>
+
+      <hr>
+
+      <!-- BANCO -->
+      <h5 class="fw-bold">Banco</h5>
+      <p><strong>IBAN:</strong> {{ user()?.bank?.iban }}</p>
+      <p><strong>Número tarjeta:</strong> {{ user()?.bank?.cardNumber }}</p>
+      <p><strong>Tipo tarjeta:</strong> {{ user()?.bank?.cardType }}</p>
+
+      <hr>
+
+      <!-- COMPAÑÍA -->
+      <h5 class="fw-bold">Compañía</h5>
+      <p><strong>Nombre:</strong> {{ user()?.company?.name }}</p>
+      <p><strong>Departamento:</strong> {{ user()?.company?.department }}</p>
+      <p><strong>Título:</strong> {{ user()?.company?.title }}</p>
+    </div>
+  } @else {
+    loadingTpl
+  }
+
+  <!-- LOADING -->
+  <ng-template #loadingTpl>
+    <div class="d-flex justify-content-center align-items-center py-5">
+      <div class="spinner-border"></div>
+    </div>
+  </ng-template>
+</div>

@@ -1,0 +1,122 @@
+<div class="card">
+  <div class="card-header d-flex align-items-center">
+    <span class="fw-bold">Listado de usuarios</span>
+    <span class="spacer"></span>
+    <button
+      routerLink="/users/new"
+      type="button"
+      class="btn btn-primary btn-sm rounded-5 d-flex justify-content-center align-items-center">
+      <i class="bi bi-person-plus-fill me-2"></i>
+      <span>Adicionar</span>
+    </button>
+  </div>
+  <div class="card-body">
+    @if (loading()) {
+      <div>Cargando...</div>
+    }
+
+    <table class="table table-striped">
+      <thead>
+      <tr>
+        <td>Nombre</td>
+        <td>Apellidos</td>
+        <td>Edad</td>
+        <td>Genéro</td>
+        <td>Email</td>
+        <td>Telefóno</td>
+        <td>Usuario</td>
+        <td>Fecha nacimiento</td>
+        <td>Acciones</td>
+      </tr>
+      </thead>
+      <tbody>
+        @for (user of users(); track user.id) {
+          <tr>
+            <td>{{ user.firstName }}</td>
+            <td>{{ user.firstName }}</td>
+            <td>{{ user.age }}</td>
+            <td>{{ user.gender }}</td>
+            <td>{{ user.email }}</td>
+            <td>{{ user.phone }}</td>
+            <td>{{ user.username }}</td>
+            <td>{{ user.birthDate | date: 'dd/MM/yyyy' }}</td>
+            <td class="d-flex gap-2">
+              <button
+                type="button"
+                [routerLink]="['/users', user.id, 'detail']"
+                class="btn btn-primary rounded-5 d-flex justify-content-center align-items-center"
+                style="width: 32px; height: 32px;">
+                <i class="bi bi-info-lg"></i>
+              </button>
+              <button
+                type="button"
+                [routerLink]="['/users', user.id, 'edit']"
+                class="btn btn-primary rounded-5 d-flex justify-content-center align-items-center"
+                style="width: 32px; height: 32px;">
+                <i class="bi bi-pencil-fill"></i>
+              </button>
+              <button
+                type="button"
+                class="btn btn-danger rounded-5 d-flex justify-content-center align-items-center"
+                style="width: 32px; height: 32px;"
+                data-bs-toggle="modal"
+                data-bs-target="#deleteModal"
+                (click)="prepareDelete(user.id)">
+                <i class="bi bi-trash2-fill"></i>
+              </button>
+            </td>
+          </tr>
+        }
+      </tbody>
+    </table>
+    <nav aria-label="Page navigation example">
+      <ul class="pagination justify-content-center">
+
+        <li class="page-item pointer-class" [class.disabled]="currentPage() === 1">
+          <a class="page-link" (click)="goToPrevious()">Previous</a>
+        </li>
+
+        @for (page of visiblePages(); track page) {
+          <li class="page-item pointer-class" [class.active]="page === currentPage()">
+            <a class="page-link" (click)="goToPage(page)">
+              {{ page }}
+            </a>
+          </li>
+        }
+
+        <li class="page-item pointer-class" [class.disabled]="currentPage() === totalPages()">
+          <a class="page-link" (click)="goToNext()">Next</a>
+        </li>
+
+      </ul>
+    </nav>
+  </div>
+</div>
+
+<div class="modal fade" id="deleteModal" tabindex="-1" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content">
+
+      <div class="modal-header">
+        <h5 class="modal-title">Confirmar eliminación</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+
+      <div class="modal-body">
+        ¿Estás seguro que deseas eliminar este usuario?
+      </div>
+
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">
+          Cancelar
+        </button>
+
+        <button type="button" class="btn btn-danger" (click)="confirmDelete()">
+          Eliminar
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+
+
